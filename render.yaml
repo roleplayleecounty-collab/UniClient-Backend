@@ -43,6 +43,18 @@ services:
         sync: false
       - key: AWS_SECRET_ACCESS_KEY
         sync: false
+      # Store (PayNow). Placeholders so the server starts; the store stays off
+      # until you replace them with real PayNow keys.
+      - key: PAYNOW_API_KEY
+        value: disabled
+      - key: PAYNOW_STORE_ID
+        value: disabled
+      - key: PAYNOW_WEBHOOK_SECRET
+        generateValue: true
+      - key: PAYNOW_RETURN_URL
+        value: https://uniclient.lunarlol.cc/
+      - key: PAYNOW_CANCEL_URL
+        value: https://uniclient.lunarlol.cc/
       # Optional: voice chat (Epic Online Services) and Discord login
       - key: EOS_TRUSTED_CLIENT_ID
         sync: false
