@@ -1,0 +1,65 @@
+# Render Blueprint: the UniClient backend and its PostgreSQL database.
+# Render dashboard -> New -> Blueprint -> pick this repo. Values marked sync: false
+# are asked for once when the Blueprint is created; fill them in from your Cloudflare R2 bucket.
+services:
+  - type: web
+    name: uniclient-backend
+    runtime: docker
+    plan: free            # change to starter (always on) before players use it
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /openapi.json
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: BIND_ADDR
+        value: 0.0.0.0:8080
+      - key: RUST_LOG
+        value: info
+      - key: DATABASE_URL
+        fromDatabase:
+          name: uniclient-db
+          property: connectionString
+      - key: LINK_HASH_SALT
+        generateValue: true
+      - key: OIDC_ISSUER
+        value: https://api.uniclient.lunarlol.cc
+      - key: SUPPORT_PUBLIC_URL
+        value: https://api.uniclient.lunarlol.cc
+      - key: CORS_ORIGINS
+        value: https://uniclient.lunarlol.cc
+      - key: DASHBOARD_ORIGINS
+        value: https://uniclient.lunarlol.cc
+      # Cloudflare R2 (cosmetic models, skins, textures)
+      - key: S3_BUCKET_NAME
+        sync: false
+      - key: S3_BUCKET_REGION
+        value: auto
+      - key: S3_BUCKET_ENDPOINT
+        sync: false       # https://<account id>.r2.cloudflarestorage.com
+      - key: S3_PUBLIC_URL
+        sync: false       # the bucket's public URL, e.g. https://cdn.uniclient.lunarlol.cc
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      # Optional: voice chat (Epic Online Services) and Discord login
+      - key: EOS_TRUSTED_CLIENT_ID
+        sync: false
+      - key: EOS_TRUSTED_CLIENT_SECRET
+        sync: false
+      - key: EOS_DEPLOYMENT_ID
+        sync: false
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_CLIENT_SECRET
+        sync: false
+      - key: DISCORD_REDIRECT_URI
+        value: https://api.uniclient.lunarlol.cc/account/links/discord/callback
+
+databases:
+  - name: uniclient-db
+    plan: free            # free databases expire after 30 days; use basic-256mb to keep it
+    region: oregon
+    databaseName: uniclient
+    user: uniclient
