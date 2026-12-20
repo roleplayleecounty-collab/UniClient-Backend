@@ -7,7 +7,12 @@ services:
     runtime: docker
     plan: free            # change to starter (always on) before players use it
     region: oregon
-    dockerfilePath: ./Dockerfile
+    # Render only pulls the image GitHub Actions built; compiling here runs out
+    # of memory. Redeploy after the "Build server image" workflow finishes.
+    dockerfilePath: ./Dockerfile.render
+    buildFilter:
+      paths:
+        - Dockerfile.render
     healthCheckPath: /openapi.json
     envVars:
       - key: PORT
