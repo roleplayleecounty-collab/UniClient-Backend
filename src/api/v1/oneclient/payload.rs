@@ -473,7 +473,7 @@ pub(super) fn sanitize(
 
 	let mut index = index.ok_or_else(|| invalid("The payload has no modpack index"))?;
 	let mut share =
-		share.ok_or_else(|| invalid("The payload is not a OneClient instance"))?;
+		share.ok_or_else(|| invalid("The payload is not a UniClient instance"))?;
 
 	check_share_matches(&share, declared)?;
 	let index_changed = sanitize_index(&mut index, &mut removed)?;

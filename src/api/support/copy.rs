@@ -20,15 +20,15 @@ pub(crate) const DID_THIS_HELP: &str = "Did this help?";
 pub(crate) const MISSED_REPLY: &str = "You missed a reply while we couldn't message you:";
 pub(crate) const PANEL_GREETING: &str =
 	"Hi! What do you need help with? Send it here and a ticket opens.";
-pub(crate) const PANEL_TITLE: &str = "Polyfrost Support Tickets";
+pub(crate) const PANEL_TITLE: &str = "UniClient Support Tickets";
 pub(crate) const PANEL_FIELDS: &[(&str, &str)] = &[
 	(
-		"OneClient / in-game support",
-		"Any issues with a Polyfrost mod or OneClient in-game (in Minecraft)"
+		"UniClient / in-game support",
+		"Any issues with the UniClient mod in-game (in Minecraft)"
 	),
 	(
-		"OneClient launcher / app support",
-		"Any issues that happen inside the launcher/app of OneClient"
+		"UniClient launcher / app support",
+		"Any issues that happen inside the launcher/app of UniClient"
 	)
 ];
 pub(crate) const PANEL_FOOTER: &str = "Press the button and our support bot will DM \
@@ -43,7 +43,7 @@ pub(crate) const POINTER_REPLY: &str = "Need help with this? Open a ticket and t
                                         support team will take a look. Advice in chat \
                                         is often out of date or incorrect.";
 
-pub(crate) const CHECK_DMS: &str = "Check your DMs. Polyfrost Support just messaged you.";
+pub(crate) const CHECK_DMS: &str = "Check your DMs. UniClient Support just messaged you.";
 
 pub(crate) fn pointer_not_yours(name: &str) -> String {
 	format!(
@@ -86,7 +86,7 @@ pub(crate) const NOT_ME: &str = "Not me";
 pub(crate) const YOU_REOPENED: &str = "You reopened this ticket";
 pub(crate) const YOU_SOLVED: &str = "You marked this as solved";
 pub(crate) const CLOSED_LINE: &str = "Closed";
-pub(crate) const REMOVED_BY_TEAM: &str = "Removed by the Polyfrost team";
+pub(crate) const REMOVED_BY_TEAM: &str = "Removed by the UniClient team";
 pub(crate) const SAME_PROBLEM: &str = "Same problem";
 pub(crate) const SOMETHING_NEW: &str = "Something new";
 pub(crate) const ITS_FIXED: &str = "It's fixed";
@@ -104,7 +104,7 @@ pub(crate) const UNLINKED_TEAM_TOLD: &str =
 pub(crate) const COULDNT_DELIVER: &str = "Couldn't deliver on Discord";
 pub(crate) const AUTOMATIC_REPLY: &str = "Automatic reply";
 pub(crate) const AUTO_REPLY_FOOTER: &str = "A person will still read this if you reply.";
-pub(crate) const POLYFROST_TEAM: &str = "Polyfrost team";
+pub(crate) const POLYFROST_TEAM: &str = "UniClient team";
 
 pub(crate) const AI_ASSISTANT: &str = "AI assistant";
 pub(crate) const NEW_TICKET: &str = "New ticket";
@@ -319,7 +319,7 @@ pub(crate) fn files_missing(count: usize) -> String {
 }
 
 pub(crate) fn too_big_in_game(file: &str, launcher: bool) -> String {
-	let from = if launcher { "OneClient" } else { "the game" };
+	let from = if launcher { "UniClient" } else { "the game" };
 	format!(
 		"{file} is too big to send from {from}. Open this ticket in Discord and attach \
 		 it there."
@@ -422,7 +422,7 @@ pub(crate) fn discord_unlinked_in_game(name: &str) -> String {
 }
 
 pub(crate) fn welcome_link_line() -> &'static str {
-	"Play with PolyPlus? Link your Minecraft account so your tickets show in game too."
+	"Play with UniClient? Link your Minecraft account so your tickets show in game too."
 }
 
 pub(crate) const PICK_CATEGORY: &str = "Pick a category";
@@ -616,17 +616,17 @@ pub(crate) fn split_from(number: i64) -> String { format!("Split from ticket #{n
 pub(crate) const OS_WINDOWS: &str = "Windows";
 pub(crate) const OS_MACOS: &str = "macOS";
 pub(crate) const OS_LINUX: &str = "Linux";
-pub(crate) const LAUNCHER_ONECLIENT: &str = "OneClient";
+pub(crate) const LAUNCHER_ONECLIENT: &str = "UniClient";
 pub(crate) const LAUNCHER_VANILLA: &str = "Minecraft Launcher";
 
 pub(crate) fn release_modrinth(project: &str, version: &str) -> String {
 	format!("The fix is out in {project} {version}. Update it and restart the game.")
 }
 
-pub(crate) const RELEASE_BUNDLES: &str = "The fix is out. Restart OneClient to get it.";
+pub(crate) const RELEASE_BUNDLES: &str = "The fix is out. Restart UniClient to get it.";
 
 pub(crate) fn release_github(version: &str) -> String {
-	format!("The fix is out in OneClient {version}. Restart OneClient to update.")
+	format!("The fix is out in UniClient {version}. Restart UniClient to update.")
 }
 
 pub(crate) const RELEASE_SELF: &str = "It's fixed on our side. Nothing to update.";
@@ -634,7 +634,7 @@ pub(crate) const RELEASE_NONE: &str = "It's fixed. Reply here if you still see i
 pub(crate) const ISSUE_NOT_PLANNED: &str = "The developers decided not to change this. \
                                             Reply here if it's still a problem for you.";
 pub(crate) const RELEASE_TEST_BUILD: &str =
-	"Restart OneClient too, so the release replaces the test build.";
+	"Restart UniClient too, so the release replaces the test build.";
 
 pub(crate) fn test_build_sent(name: &str, file: &str, page_url: Option<&str>) -> String {
 	match page_url {
@@ -656,7 +656,7 @@ pub(crate) fn test_build_bad(file: &str, project: &str, version: Option<&str>) -
 	}
 }
 
-pub(crate) const TEST_BUILD_TEAM: &str = "The Polyfrost team";
+pub(crate) const TEST_BUILD_TEAM: &str = "The UniClient team";
 
 pub(crate) fn known_workaround(workaround: &str) -> String {
 	format!("While the developers work on a fix, this may help: {workaround}")
@@ -749,10 +749,10 @@ pub(crate) const OPEN_PATH_MACOS: &str = "In Finder, press Cmd+Shift+G and paste
 pub(crate) const OPEN_PATH_LINUX: &str = "Open the path in your file manager.";
 
 pub(crate) const PATH_GAME_ONECLIENT: [&str; 3] = [
-	"`%APPDATA%\\Polyfrost\\OneClient\\clusters`, then your instance's folder",
+	"`%APPDATA%\\UniClient\\UniClient\\clusters`, then your instance's folder",
 	"`~/Library/Application Support/Polyfrost/OneClient/clusters`, then your instance's \
 	 folder",
-	"`~/.local/share/Polyfrost/OneClient/clusters`, then your instance's folder"
+	"`~/.local/share/UniClient/UniClient/clusters`, then your instance's folder"
 ];
 pub(crate) const PATH_GAME_VANILLA: [&str; 3] = [
 	"`%APPDATA%\\.minecraft`",
@@ -760,9 +760,9 @@ pub(crate) const PATH_GAME_VANILLA: [&str; 3] = [
 	"`~/.minecraft`"
 ];
 pub(crate) const PATH_LAUNCHER_ONECLIENT: [&str; 3] = [
-	"`%APPDATA%\\Polyfrost\\OneClient\\logs`",
-	"`~/Library/Application Support/Polyfrost/OneClient/logs`",
-	"`~/.local/share/Polyfrost/OneClient/logs`"
+	"`%APPDATA%\\UniClient\\UniClient\\logs`",
+	"`~/Library/Application Support/UniClient/UniClient/logs`",
+	"`~/.local/share/UniClient/UniClient/logs`"
 ];
 pub(crate) const PATH_LAUNCHER_VANILLA: [&str; 3] = [
 	"`launcher_log.txt` in `%APPDATA%\\.minecraft`",
@@ -784,7 +784,7 @@ pub(crate) const WRONG_FILE_LAUNCHER_LOG: &str =
 pub(crate) const WRONG_FILE_GAME_LOG: &str =
 	"That's the game's log, but we asked for the launcher's log. Please attach that too.";
 pub(crate) const WRONG_FILE_OTHER_LAUNCHER: &str =
-	"That log is from a different launcher. Please send the OneClient launcher's log.";
+	"That log is from a different launcher. Please send the UniClient launcher's log.";
 
 pub(crate) fn request_kind_label(kind: &str) -> &'static str {
 	match kind {

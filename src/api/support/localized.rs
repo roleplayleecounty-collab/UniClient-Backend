@@ -14,7 +14,7 @@ struct Text {
 }
 
 const EN: Text = Text {
-	heading: "**Thanks for contacting Polyfrost support!**",
+	heading: "**Thanks for contacting UniClient support!**",
 	intro: "Tell us what's wrong in one message: what happened, what you were doing, \
 	        and which mod and game version.",
 	help: "Help articles: {url}",
@@ -33,7 +33,7 @@ const EN: Text = Text {
 };
 
 const DE: Text = Text {
-	heading: "**Danke, dass du dich an den Polyfrost-Support wendest!**",
+	heading: "**Danke, dass du dich an den UniClient-Support wendest!**",
 	intro: "Beschreib in einer Nachricht, was los ist: was passiert ist, was du gerade \
 	        gemacht hast und welche Mod- und Spielversion du nutzt.",
 	help: "Hilfeartikel: {url}",
@@ -53,7 +53,7 @@ const DE: Text = Text {
 };
 
 const ES: Text = Text {
-	heading: "**¡Gracias por contactar con el soporte de Polyfrost!**",
+	heading: "**¡Gracias por contactar con el soporte de UniClient!**",
 	intro: "Cuéntanos qué pasa en un solo mensaje: qué ocurrió, qué estabas haciendo y \
 	        qué versión del mod y del juego usas.",
 	help: "Artículos de ayuda: {url}",
@@ -72,7 +72,7 @@ const ES: Text = Text {
 };
 
 const FR: Text = Text {
-	heading: "**Merci d'avoir contacté le support Polyfrost !**",
+	heading: "**Merci d'avoir contacté le support UniClient !**",
 	intro: "Explique-nous le problème en un seul message : ce qui s'est passé, ce que \
 	        tu faisais, et quelle version du mod et du jeu tu utilises.",
 	help: "Articles d'aide : {url}",
@@ -91,7 +91,7 @@ const FR: Text = Text {
 };
 
 const PL: Text = Text {
-	heading: "**Dziękujemy za kontakt z pomocą Polyfrost!**",
+	heading: "**Dziękujemy za kontakt z pomocą UniClient!**",
 	intro: "Opisz problem w jednej wiadomości: co się stało, w jakiej sytuacji oraz \
 	        jakiej wersji moda i gry używasz.",
 	help: "Artykuły pomocy: {url}",
@@ -110,7 +110,7 @@ const PL: Text = Text {
 };
 
 const PT: Text = Text {
-	heading: "**Obrigado por entrar em contato com o suporte da Polyfrost!**",
+	heading: "**Obrigado por entrar em contato com o suporte do UniClient!**",
 	intro: "Conte o que está errado em uma só mensagem: o que aconteceu, o que você \
 	        estava fazendo e qual versão do mod e do jogo você usa.",
 	help: "Artigos de ajuda: {url}",
@@ -129,7 +129,7 @@ const PT: Text = Text {
 };
 
 const TR: Text = Text {
-	heading: "**Polyfrost desteğiyle iletişime geçtiğin için teşekkürler!**",
+	heading: "**UniClient desteğiyle iletişime geçtiğin için teşekkürler!**",
 	intro: "Sorunu tek bir mesajda anlat: ne oldu, o sırada ne yapıyordun ve hangi mod \
 	        ve oyun sürümünü kullanıyorsun.",
 	help: "Yardım makaleleri: {url}",
@@ -148,7 +148,7 @@ const TR: Text = Text {
 };
 
 const RU: Text = Text {
-	heading: "**Спасибо, что обратились в поддержку Polyfrost!**",
+	heading: "**Спасибо, что обратились в поддержку UniClient!**",
 	intro: "Опишите проблему в одном сообщении: что произошло, что вы делали и какие \
 	        версии мода и игры используете.",
 	help: "Справочные статьи: {url}",

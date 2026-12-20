@@ -107,7 +107,7 @@ impl SyncStorage {
 		}
 		assert_ne!(
 			name, args.s3_bucket_name,
-			"The OneClient sync bucket must be a separate, private bucket"
+			"The UniClient sync bucket must be a separate, private bucket"
 		);
 
 		let bucket = Bucket::new(
@@ -120,7 +120,7 @@ impl SyncStorage {
 				"Unable to read s3 credentials (https://lib.rs/crates/aws-creds)",
 			),
 		)
-		.expect("Unable to connect to the OneClient sync bucket")
+		.expect("Unable to connect to the UniClient sync bucket")
 		.with_path_style();
 
 		Some(Self {

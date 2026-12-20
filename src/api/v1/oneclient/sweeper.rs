@@ -31,16 +31,16 @@ pub(in crate::api) fn spawn_sync_sweeper(state: ApiState) {
 			interval.tick().await;
 
 			if let Err(error) = expire_uploads(&state).await {
-				warn!("Unable to expire OneClient sync uploads: {error}");
+				warn!("Unable to expire UniClient sync uploads: {error}");
 			}
 			if let Err(error) = expire_public_shares(&state).await {
-				warn!("Unable to expire OneClient public shares: {error}");
+				warn!("Unable to expire UniClient public shares: {error}");
 			}
 			if let Err(error) = purge_tombstones(&state).await {
-				warn!("Unable to purge OneClient sync tombstones: {error}");
+				warn!("Unable to purge UniClient sync tombstones: {error}");
 			}
 			if let Err(error) = collect_garbage(&state).await {
-				warn!("Unable to delete OneClient sync payloads: {error}");
+				warn!("Unable to delete UniClient sync payloads: {error}");
 			}
 		}
 	});

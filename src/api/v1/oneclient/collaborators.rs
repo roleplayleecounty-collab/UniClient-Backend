@@ -187,7 +187,7 @@ async fn resolve_player(
 		.filter(|user| !user.blacklisted)
 		.ok_or_else(|| {
 			SyncError::InvalidRequest(format!(
-				"{} hasn't signed in to OneClient yet",
+				"{} hasn't signed in to UniClient yet",
 				profile.name
 			))
 		})

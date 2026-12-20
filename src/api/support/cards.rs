@@ -390,7 +390,7 @@ mod tests {
 		};
 		assert_eq!(
 			plain(&card, "Hello"),
-			"**A\\_b** · Polyfrost team\nHello\n-# Ticket #7"
+			"**A\\_b** · UniClient team\nHello\n-# Ticket #7"
 		);
 	}
 
@@ -430,7 +430,7 @@ mod tests {
 		assert_eq!(pieces.len(), 2);
 		assert_eq!(
 			pieces.join("\n"),
-			format!("**Sam** · Polyfrost team\n{lines}")
+			format!("**Sam** · UniClient team\n{lines}")
 		);
 
 		let words = vec!["word"; 700].join(" ");

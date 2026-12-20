@@ -46,8 +46,8 @@ pub(crate) fn storefront_description(name: &str, description: Option<&str>) -> S
 
 	let described = match own {
 		Some(own) if own.chars().count() >= MIN_DESCRIPTION => own.to_owned(),
-		Some(own) => format!("{own} {name}. Part of the OneClient Poly+ store."),
-		None => format!("{name}. Part of the OneClient Poly+ store."),
+		Some(own) => format!("{own} {name}. Part of the UniClient store."),
+		None => format!("{name}. Part of the UniClient store."),
 	};
 
 	described.chars().take(MAX_DESCRIPTION).collect()
