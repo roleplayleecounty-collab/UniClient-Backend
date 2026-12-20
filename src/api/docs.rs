@@ -41,7 +41,7 @@ impl DocVersion {
 	}
 
 	pub(super) fn title(self) -> String {
-		format!("Poly+ API ({})", self.label())
+		format!("UniClient API ({})", self.label())
 	}
 
 	/// Path this version's OpenAPI document is served from.
