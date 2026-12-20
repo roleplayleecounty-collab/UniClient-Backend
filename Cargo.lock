@@ -2677,54 +2677,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
 
 [[package]]
-name = "plus-backend"
-version = "0.1.0"
-dependencies = [
- "aes-gcm",
- "aide",
- "axum",
- "axum-client-ip",
- "base64 0.22.1",
- "bpaf",
- "chrono",
- "entities",
- "futures",
- "hmac",
- "http",
- "image",
- "jemalloc_pprof",
- "jsonwebtoken",
- "migrations",
- "moka",
- "pasetors",
- "plusrenderer",
- "rand 0.9.4",
- "rand_core 0.6.4",
- "regex",
- "reqwest 0.13.4",
- "rmcp",
- "rsa",
- "rust-s3",
- "rustls",
- "schemars 0.9.0",
- "sea-orm",
- "serde",
- "serde_json",
- "serde_with",
- "sha2 0.10.9",
- "thiserror 2.0.18",
- "tikv-jemallocator",
- "tokio",
- "tower",
- "tower-http",
- "tracing",
- "tracing-subscriber",
- "urlencoding",
- "uuid",
- "zip",
-]
-
-[[package]]
 name = "plusrenderer"
 version = "0.1.0"
 source = "git+https://github.com/Polyfrost/plusrenderer?tag=v1.3.1#036a879c098ccca59003f727a150f54e51e2e920"
@@ -4813,6 +4765,54 @@ name = "typenum"
 version = "1.20.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+
+[[package]]
+name = "uniclient-backend"
+version = "0.1.0"
+dependencies = [
+ "aes-gcm",
+ "aide",
+ "axum",
+ "axum-client-ip",
+ "base64 0.22.1",
+ "bpaf",
+ "chrono",
+ "entities",
+ "futures",
+ "hmac",
+ "http",
+ "image",
+ "jemalloc_pprof",
+ "jsonwebtoken",
+ "migrations",
+ "moka",
+ "pasetors",
+ "plusrenderer",
+ "rand 0.9.4",
+ "rand_core 0.6.4",
+ "regex",
+ "reqwest 0.13.4",
+ "rmcp",
+ "rsa",
+ "rust-s3",
+ "rustls",
+ "schemars 0.9.0",
+ "sea-orm",
+ "serde",
+ "serde_json",
+ "serde_with",
+ "sha2 0.10.9",
+ "thiserror 2.0.18",
+ "tikv-jemallocator",
+ "tokio",
+ "tower",
+ "tower-http",
+ "tracing",
+ "tracing-subscriber",
+ "urlencoding",
+ "uuid",
+ "zip",
+]
 
 [[package]]
 name = "unicode-bidi"
