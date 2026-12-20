@@ -6,7 +6,7 @@ mod get_player;
 pub(in crate::api) mod limits;
 pub(in crate::api) mod grant;
 mod list;
-mod manage;
+pub(in crate::api) mod manage;
 mod nameplate;
 mod put_player;
 mod search;

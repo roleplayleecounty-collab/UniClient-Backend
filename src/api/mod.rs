@@ -163,6 +163,7 @@ pub(crate) async fn start(args: ServeArgs) {
 		metrics::spawn(addr, state.clone());
 	}
 	v0::sessions::spawn_session_sweeper(state.clone());
+	v0::cosmetics::manage::spawn_admin_cape(state.clone());
 	v0::bonuses::spawn_window_refresh(state.clone());
 	v1::spawn_expiry_sweeper(state.clone());
 	v1::resume_gift_code_generation(state.database.clone());

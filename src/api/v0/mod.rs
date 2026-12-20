@@ -4,7 +4,7 @@ pub(super) mod bonuses;
 mod bundles;
 mod category;
 mod collections;
-pub(super) mod cosmetics;
+pub(in crate::api) mod cosmetics;
 // mod global_chat; // todo: Currently disabled
 pub(super) mod groups;
 mod links;

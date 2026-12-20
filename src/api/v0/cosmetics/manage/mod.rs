@@ -1,3 +1,4 @@
+mod admin_cape;
 mod create;
 mod delete;
 mod group;
@@ -24,4 +25,8 @@ pub(super) fn router() -> ApiRouter<ApiState> {
 			.merge(set_cover::router())
 			.merge(sets::router()),
 	)
+}
+
+pub(in crate::api) fn spawn_admin_cape(state: ApiState) {
+	admin_cape::spawn(state);
 }
