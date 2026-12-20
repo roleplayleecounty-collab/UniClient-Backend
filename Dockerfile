@@ -5,6 +5,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends cmake clang pkg
 WORKDIR /app
 COPY . .
 # rust-toolchain.toml pins the compiler; rustup installs it on first use.
+# Render's build machines stop at 8 GB of memory. Fewer parallel jobs and no
+# debug info keep the build under that; it takes longer but finishes.
+ENV CARGO_BUILD_JOBS=2 \
+    CARGO_PROFILE_RELEASE_CODEGEN_UNITS=4 \
+    CARGO_PROFILE_RELEASE_DEBUG=false \
+    CARGO_PROFILE_RELEASE_INCREMENTAL=false \
+    CARGO_PROFILE_RELEASE_LTO=false
 RUN cargo build --release --locked --bin uniclient-backend
 
 FROM debian:bookworm-slim
