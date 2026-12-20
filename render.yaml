@@ -35,6 +35,12 @@ services:
         value: https://uniclient.lunarlol.cc
       - key: DASHBOARD_ORIGINS
         value: https://uniclient.lunarlol.cc
+      # Encrypts stored chat messages. MESSAGE_ENCRYPTION_KEYS is "k1:<base64 of 32
+      # random bytes>"; keep a copy, messages can't be read without it.
+      - key: MESSAGE_ENCRYPTION_KEY_ID
+        value: k1
+      - key: MESSAGE_ENCRYPTION_KEYS
+        sync: false
       # Cloudflare R2 (cosmetic models, skins, textures)
       - key: S3_BUCKET_NAME
         sync: false
