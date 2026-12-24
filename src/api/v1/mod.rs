@@ -1,6 +1,7 @@
 mod admin_players;
 mod analytics;
 mod audit;
+mod bot_admins;
 mod dashboard;
 mod discounts;
 mod events;
@@ -75,6 +76,7 @@ pub(super) async fn setup_router() -> ApiRouter<ApiState> {
 		.merge(hello::router())
 		.merge(tokens::router())
 		.merge(audit::router())
+		.merge(bot_admins::router())
 		.merge(impact::router())
 		.merge(analytics::setup_router().await)
 }

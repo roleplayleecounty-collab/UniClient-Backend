@@ -66,6 +66,9 @@ services:
         value: https://uniclient.lunarlol.cc/
       - key: PAYNOW_CANCEL_URL
         value: https://uniclient.lunarlol.cc/
+      # Lets the Discord bot give out the admin cape. The same value goes on the bot.
+      - key: BOT_ADMIN_KEY
+        sync: false
       # Optional: voice chat (Epic Online Services) and Discord login
       - key: EOS_TRUSTED_CLIENT_ID
         sync: false

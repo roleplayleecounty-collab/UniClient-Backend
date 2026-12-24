@@ -1,4 +1,4 @@
-mod admin_cape;
+pub(in crate::api) mod admin_cape;
 mod create;
 mod delete;
 mod group;

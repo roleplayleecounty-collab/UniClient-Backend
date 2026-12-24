@@ -8,9 +8,11 @@ use entities::{
 	cosmetic, cosmetic_allowed_slot, player_owned_cosmetic,
 	prelude::*,
 	sea_orm_active_enums::{BodySlot, CosmeticType},
+	user,
 };
 use sea_orm::{
-	ActiveModelTrait, ColumnTrait, EntityTrait, PaginatorTrait, QueryFilter, Set,
+	ActiveModelTrait, ColumnTrait, ConnectionTrait, DbErr, EntityTrait, PaginatorTrait,
+	QueryFilter, Set,
 };
 use uuid::Uuid;
 
@@ -39,13 +41,39 @@ pub(in crate::api) fn spawn(state: ApiState) {
 	});
 }
 
-async fn ensure(state: &ApiState) -> Result<(), String> {
-	let cape = match Cosmetic::find()
+/// The cape itself, once the server has made it.
+pub(in crate::api) async fn find(
+	db: &impl ConnectionTrait,
+) -> Result<Option<cosmetic::Model>, DbErr> {
+	Cosmetic::find()
 		.filter(cosmetic::Column::Name.eq(NAME))
 		.filter(cosmetic::Column::Type.eq(CosmeticType::Cape))
-		.one(&state.database)
-		.await.map_err(|e| e.to_string())?
-	{
+		.one(db)
+		.await
+}
+
+/// Everyone who owns the cape, or just `only` if they do.
+pub(in crate::api) async fn owners(
+	db: &impl ConnectionTrait,
+	cape_id: i32,
+	only: Option<Uuid>,
+) -> Result<Vec<user::Model>, DbErr> {
+	let ids: Vec<i32> = PlayerOwnedCosmetic::find()
+		.filter(player_owned_cosmetic::Column::CosmeticId.eq(cape_id))
+		.all(db)
+		.await?
+		.into_iter()
+		.map(|owned| owned.player_id)
+		.collect();
+	let mut players = User::find().filter(user::Column::Id.is_in(ids));
+	if let Some(only) = only {
+		players = players.filter(user::Column::MinecraftUuid.eq(only));
+	}
+	players.all(db).await
+}
+
+async fn ensure(state: &ApiState) -> Result<(), String> {
+	let cape = match find(&state.database).await.map_err(|e| e.to_string())? {
 		Some(cape) => cape,
 		None => create(state).await?,
 	};
